@@ -3163,7 +3163,7 @@ class DiscordAdapter(DiscordLiveGatesMixin, DiscordCommandSyncMixin, DiscordAuth
         # loaded the construction raises inside the player thread and the stream dies
         # silently. Load the codec explicitly so play() can never wedge that way.
         if DISCORD_AVAILABLE and discord is not None and not discord.opus.is_loaded():
-            _load_opus_codec()
+            load_opus_codec()
         vc.play(mixer, after=_after)
         self._voice_mixers[guild_id] = mixer
         self._start_mixer_watchdog(guild_id, vc, mixer)
